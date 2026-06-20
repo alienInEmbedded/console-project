@@ -9,3 +9,6 @@ build/
 *.dll
 
 cmake-build-*/
+
+__pycache__/
+*.pyc
