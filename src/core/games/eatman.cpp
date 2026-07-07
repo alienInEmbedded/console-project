@@ -11,8 +11,8 @@
 #include "platform/random.h"
 #include "platform/memory.h"
 #include "platform/timer.h"
-static const uint8_t eatmanDelay=1000;
 static unsigned long eatmanTime=0;
+static const int eatmanDelay=1000;
 static bool GameOver;
 static uint8_t shag=0;
 static uint8_t bufferShag=0;
