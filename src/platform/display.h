@@ -13,3 +13,4 @@ void displayVoid();
 void changeDisplayPower();
 void setDrawSpeed();
 bool getDisplayPower();
+void drawFrame(int a,int b,int c, int d);

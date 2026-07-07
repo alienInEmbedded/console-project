@@ -9,18 +9,17 @@
 #include "platform/timer.h"
 #include "platform/random.h"
 #include "platform/writeInfo.h"
-extern State state;
+#include "../../core/system/gameover.h"
 static uint8_t currentScore;
-static unsigned long tetrisTime=0;
 static bool falling=false;
 static uint8_t fallLine;
-static uint8_t tetrisScore;
 static bool gameOver;
 uint8_t tekFigure=3;
 static int rotateShift=0;
 static uint8_t scoreLines;
 static bool isRotate;
 static bool endFigurePath;
+static unsigned long tetrisTime=0;
 const static Point firstPositions[7][4]={
     {{1,2},{1,3},{1,4},{1,5}},
     {{1,3},{2,3},{2,4},{2,5}},
@@ -54,7 +53,6 @@ endFigurePath=false;
 isRotate=false;
 currentScore=0;
 scoreLines=0;
-tetrisScore=readFromMemory(TETRIS_SCORE_ADDR);
 changeFigure();
 }
 
@@ -251,24 +249,19 @@ displayClear();
     }
 }
  printTextInPosition(10,0,currentScore);
- printTextInPosition(90,0,tetrisScore);
+ printTextInPosition(90,0,getGameRecord());
  displayDraw();
 }
 
 void tetrisLoop(){
-if (!gameOver){
-if (getButton()==POWER){state=MENU;}   
-if (getButton()==SELECT){state=PAUSE;} 
+if (gameOver){ setupGameOver(currentScore); }
+procesSystemButtons(); 
 updateFigure();
 updatePole();
 if(endFigurePath){changeFigure(); gameOver=isGameOverTetris();}
 drawTetris();
 }
- else { 
-    if (state!=GAMEOVER) {generateSound(gameOverSound);}
-    if (tryUpdateScore(currentScore,tetrisScore)){ writeInMemory(currentScore,TETRIS_SCORE_ADDR); tetrisScore = currentScore; }
-  state=GAMEOVER; 
- } 
-}
+
+
 
 

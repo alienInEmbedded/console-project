@@ -70,14 +70,17 @@ SDL_RenderCopy(
 SDL_FreeSurface(surface);
 SDL_DestroyTexture(texture);
 }
+
 void printTextInPosition(int a,int b,int text){
   char buf[12];
     itoa(text,buf,10);
     printTextInPosition(a,b,buf);
 }
+
 void printTextInPosition(int a, int b, uint8_t text){
 printTextInPosition(a,b,(int)text);
 }
+
 void drawDisc(float a,float b, int r){
     SDL_SetRenderDrawColor(
     renderer,
@@ -147,9 +150,16 @@ if (!displayPower) {displayClear(); displayDraw(); }
 void changeDisplayPower(){
 displayPower=!displayPower;    
 }
+
 void setDrawSpeed(){
     SDL_Delay(16);
 }
+
 bool getDisplayPower(){
     return displayPower;
+}
+
+void drawFrame(int a, int b, int c, int d){
+    SDL_Rect rect = {a*scale, b*scale, c*scale, d*scale};
+SDL_RenderDrawRect(renderer, &rect);
 }

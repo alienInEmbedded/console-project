@@ -13,7 +13,6 @@ struct Platform{int x; int y;};
 void setupPong();
 void updatePlatform();
 void updateBall();
-bool isGameOverPong();
 void drawPong();
 void pongLoop();
-
+void setupPongMap();

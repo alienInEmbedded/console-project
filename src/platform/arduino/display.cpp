@@ -50,6 +50,10 @@ void changeDisplayPower(){
 void setDrawSpeed(){
     
 }
+
 bool getDisplayPower(){
     return displayPower;
+}
+void drawFrame(int a,int b, int c, int d){
+    u8g2.drawFrame(a, b, c, d);
 }

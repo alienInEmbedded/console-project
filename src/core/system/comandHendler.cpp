@@ -11,11 +11,12 @@
 #include "game.h"
 #include "menu.h"
 #include "../types.h"
+static unsigned long debugTime=0;
 
 extern State state;
 static bool debugState=false;
 static bool steping=false;
-static unsigned long stepTime=0;
+
 const Comand comands[]={
     {"hello",test},
     {"reset",resetGame},
@@ -31,13 +32,12 @@ const Comand comands[]={
 };
 const uint8_t comandsCount = sizeof(comands)/sizeof(comands[0]);
 const char* cmd;
-unsigned long debugTime=0;
 std::queue<Buttons> debugQueue;
 
 void nextFrame(){
 if (!debugState){return;}
 startGameTime();
-getTime(&stepTime);
+getTime(&debugTime);
 steping=true;
 }
 
@@ -48,7 +48,7 @@ sendInfo("hello Python");
 void resetGame(){
 if (state!=MENU){
 state=GAME;
-games[getSelected()].setup();
+games[getSelectedGame()].setup();
 }
 }
 
@@ -59,13 +59,13 @@ if(!getDisplayPower()){changeDisplayPower();}
 
 void printGameState(){
 if (state!=GAME){return;}
-games[getSelected()].state();
+games[getSelectedGame()].state();
 }
 
 void printSystemState(){
     if (debugState){sendInfo("debug");} else {sendInfo("no debug");}
     sendInt("state",state);
-    if (state==GAME) {sendStr("current Game:",games[getSelected()].name);}
+    if (state==GAME) {sendStr("current Game:",games[getSelectedGame()].name);}
     sendInt("displayPower",getDisplayPower());
     stopConnection();
 }
@@ -101,7 +101,7 @@ debugQueue.push(DOWN);
 }
 
 void procesComand(){
-     if (timer(games[getSelected()].frameTime,&stepTime)&&steping){
+     if (timer(games[getSelectedGame()].frameTime,&debugTime)&&steping){
                 steping=false;
                 stopGameTime();
             }

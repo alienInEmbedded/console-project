@@ -1,7 +1,6 @@
 #pragma once
 #include "platform/buttons.h"
-#define size 10
-#define scale 5
+#define scale 4
 #define snakeStartX 3
 #define snakeStartY 3
 void setupSnake();
@@ -12,3 +11,4 @@ void grow();
 void updateSnake();
 bool isGameOverSnake();
 void spawnFood();
+void setupSnakeMap();

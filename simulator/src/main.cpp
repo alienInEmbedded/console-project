@@ -5,6 +5,7 @@
 #include "core/system/menu.h"
 #include "core/system/pause.h"
 #include "core/system/gameover.h"
+#include "core/system/mapEditor.h"
 #include "platform/display.h"
 #include "platform/buttons.h"
 #include "platform/memory.h"
@@ -33,9 +34,10 @@ procesComand();
   
   switch(state){
   case MENU:  menuLoop(); break; 
-  case GAME:  games[getSelected()].loop(); break;
+  case GAME:  games[getSelectedGame()].loop(); break;
   case PAUSE: pauseLoop(); break; 
   case GAMEOVER: GameOverLoop(); break;
+  case EDIT: mapEditorLoop(); break;
   } 
         
        

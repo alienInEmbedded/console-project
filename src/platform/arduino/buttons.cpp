@@ -3,15 +3,22 @@
 #include "../../core/types.h"
 #include "platform/sounds.h"
 #include "platform/timer.h"
+#include "../../core/system/menu.h"
+#include "../../core/system/game.h"
 #include "../../core/system/comandHendler.h"
+#include "../../core/types.h"
 #include <queue>
 #define button_delay 50
 static Buttons button = NONE;
 static Buttons heldButton = NONE;
+static Buttons bufferButton=NONE;
 static unsigned long previousButtonTime=0;
 const static byte pins[LEN]={25,26,27,32,33,4};
 static bool prevPins[LEN]={HIGH,HIGH,HIGH,HIGH,HIGH,HIGH};
+static Point drawPoint={1,1};
+static uint8_t blockType=0;
 extern std::queue<Buttons> debugQueue;
+extern State state;
 
 
 
@@ -39,9 +46,11 @@ Buttons input() {
   return NONE;
 }
 
-Buttons platformMove(){
-if(digitalRead(pins[LEFT])==LOW) {return LEFT;}
+Buttons updateHeldButtons(){
+  if(digitalRead(pins[SELECT])==LOW) {return SELECT;}
+  if(digitalRead(pins[LEFT])==LOW) {return LEFT;}
   if(digitalRead(pins[RIGHT])==LOW) {return RIGHT;}
+  
   return NONE; }
 
 Buttons getButton(){
@@ -53,14 +62,15 @@ Buttons getHeldButton(){
 void changeButtons(){
 if(getDebugState()&&!getStepingState()){return;}
 if(getDebugState()){
-    Buttons bufferButton=changeDebugButtons();
-button=bufferButton;
-heldButton=bufferButton; 
+    Buttons buferButton=changeDebugButtons();
+button=buferButton;
+heldButton=buferButton; 
 return;
 }
 button=input();
-heldButton=platformMove();
+heldButton=updateHeldButtons();
 }
+
 bool getRunning(){
   return false;
 }
@@ -80,4 +90,44 @@ debugQueue.pop();
 return b;
 }
 return NONE;
+}
+
+void procesSystemButtons(){
+if (getButton()==POWER){state=MENU;}
+if (getButton()==SELECT){state=PAUSE;}  
+}
+
+void bufferButtons(){
+    if(getButton()!=NONE) bufferButton=getButton();
+}
+
+Buttons getBufferButtons(){
+  return bufferButton;
+}
+
+void updateEditor(){
+  if (state!=EDIT){return;}
+  if (getHeldButton()==SELECT && getButton()==UP){
+    blockType++;
+    if(blockType>=games[getSelectedGame()].colBlocks){blockType=0;}
+    return;
+}
+if (getHeldButton()==SELECT && getButton()==DOWN){
+  if (blockType==0){blockType=games[getSelectedGame()].colBlocks-1; return;}
+                    blockType--; 
+                    return;
+}
+if (getButton()==DOWN && drawPoint.x+1<height-1){drawPoint.x+=1;}
+if (getButton()==UP && drawPoint.x-1>=1){drawPoint.x-=1;}
+if (getButton()==RIGHT && drawPoint.y+1<width-1){drawPoint.y+=1;}
+if (getButton()==LEFT && drawPoint.y-1>=1){drawPoint.y-=1;}
+}
+
+
+Point getDrawPosition(){
+  return drawPoint;
+}
+
+uint8_t getTypeOfBlock(){
+return games[getSelectedGame()].blocks[blockType];
 }

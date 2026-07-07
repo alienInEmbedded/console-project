@@ -9,15 +9,15 @@
 #include "platform/sounds.h"
 #include "platform/timer.h"
 #include "platform/writeInfo.h"
-extern State state;
+#include "../../core/system/gameover.h"
+
 static bool GameOver;
 Bird bird;
 static uint8_t pipesTek;
 Pipe pipes[10];
-static uint8_t flappyBirdScore;
 static uint8_t currentScore;
-static unsigned long previousPipe;
 static int pipeDelay;
+static unsigned long flappyBirdTime=0;
 
 void setupFlappyBird(){
   for (uint8_t i=0; i<=9; i++){
@@ -27,10 +27,7 @@ void setupFlappyBird(){
   pipesTek=0;
   bird.x=300;
   bird.velocity=3;
-   previousPipe = 0;
   currentScore=0;
-  flappyBirdScore=readFromMemory(FLAPPY_BIRD_SCORE_ADDR);
- 
   GameOver=false;}
 
 void newPipe(){
@@ -59,7 +56,7 @@ for(uint8_t i=0; i<pipesTek; i++){
 }
 pipesTek--;
   }
-  if(timer(pipeDelay,&previousPipe))  {
+  if(timer(pipeDelay,&flappyBirdTime))  {
   newPipe(); }
 }
 bool isGameOverFlappyBird(){
@@ -76,22 +73,16 @@ displayClear();
   drawBox(pipes[i].y, pipes[i].pipe1x+pipe_window, pipe_length, 44-pipes[i].pipe1x);
   }
      printTextInPosition(10,10,currentScore);
-      printTextInPosition(90,10,flappyBirdScore);
+      printTextInPosition(90,10,getGameRecord());
       displayDraw();
 }
 
 void flappyBirdLoop(){   
-  if (!GameOver) {
-  if (getButton()==POWER) { state=MENU; }
-  if (getButton()==SELECT){state=PAUSE; }
+  if (GameOver) { setupGameOver(currentScore);}
+procesSystemButtons();
   
   updateBird();
   updatePipes();
   GameOver = isGameOverFlappyBird();
-  drawFlappyBird(); }
-  else {  
-    if (state!=GAMEOVER) {generateSound(gameOverSound);}
-    if (tryUpdateScore(currentScore,flappyBirdScore)){ writeInMemory(currentScore,FLAPPY_BIRD_SCORE_ADDR); flappyBirdScore = currentScore;}
-  state=GAMEOVER; 
-   }
+  drawFlappyBird(); 
 }

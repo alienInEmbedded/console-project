@@ -12,7 +12,5 @@ displayClear();
       printTextInPosition(10,50,"Press SELECT");
       displayDraw();
   if (getButton()==POWER){ state=MENU;}
-  if (getButton() == SELECT) {
-    state = GAME;
-  }
+  if (getButton() == SELECT) { state = GAME;}
 }
