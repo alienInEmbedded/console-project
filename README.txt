@@ -8,6 +8,7 @@ Mini Console Project
 - Pong
 -FlappyBird
 -Tetris
+-Eatman without scores and eat
 - Menu system
 - Pause
 - EEPROM highscores
@@ -16,14 +17,16 @@ Mini Console Project
 - Screen power save
 -Basic cli debug
 -SDL simulation
+-basic map editor
 
 Что использовалось:
 - esp32
 - U8g2
 - EEPROM
 -python
+-queue
 -arduino framework
 
 
 Что хочу улучшить
-Незнаю. 
+цветной дисплей, редактор карт, eatman, игры, добавить tower defense.
